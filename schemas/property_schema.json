@@ -1,0 +1,191 @@
+{
+  "tables": {
+    "users": {
+      "description": "User accounts and profiles",
+      "columns": {
+        "id": {"type": "integer", "description": "Primary key, unique user identifier"},
+        "email": {"type": "varchar", "description": "User's email address (unique)"},
+        "password": {"type": "varchar", "description": "Hashed user password"},
+        "first_name": {"type": "varchar", "description": "User's first name"},
+        "last_name": {"type": "varchar", "description": "User's last name"},
+        "active": {"type": "boolean", "description": "Whether the user account is active"},
+        "is_admin": {"type": "boolean", "description": "Whether the user has admin privileges"},
+        "phone_number": {"type": "varchar", "description": "User's phone number"},
+        "created_at": {"type": "timestamp", "description": "Account creation timestamp"},
+        "updated_at": {"type": "timestamp", "description": "Last update timestamp"},
+        "household_id": {"type": "integer", "description": "Foreign key to households table"}
+      }
+    },
+    "households": {
+      "description": "Household information and primary users",
+      "columns": {
+        "id": {"type": "integer", "description": "Primary key, unique household identifier"},
+        "name": {"type": "varchar", "description": "Household name"},
+        "primary_user_id": {"type": "integer", "description": "Foreign key to users table (primary user)"},
+        "created_at": {"type": "timestamp", "description": "Household creation timestamp"},
+        "updated_at": {"type": "timestamp", "description": "Last update timestamp"}
+      }
+    },
+    "properties": {
+      "description": "Real estate properties owned by users",
+      "columns": {
+        "id": {"type": "integer", "description": "Primary key, unique property identifier"},
+        "user_id": {"type": "integer", "description": "Foreign key to users table (property owner)"},
+        "name": {"type": "varchar", "description": "Property name or title"},
+        "address": {"type": "varchar", "description": "Property address"},
+        "purchase_price": {"type": "decimal", "description": "Original purchase price of the property"},
+        "current_value": {"type": "decimal", "description": "Current estimated value of the property"},
+        "created_at": {"type": "timestamp", "description": "Property record creation timestamp"},
+        "updated_at": {"type": "timestamp", "description": "Last update timestamp"}
+      }
+    },
+    "expenses": {
+      "description": "Property-related expenses and costs",
+      "columns": {
+        "id": {"type": "integer", "description": "Primary key, unique expense identifier"},
+        "user_id": {"type": "integer", "description": "Foreign key to users table (expense owner)"},
+        "property_id": {"type": "integer", "description": "Foreign key to properties table (associated property)"},
+        "name": {"type": "varchar", "description": "Expense name or description"},
+        "amount": {"type": "decimal", "description": "Expense amount"},
+        "category": {"type": "varchar", "description": "Expense category (e.g., maintenance, utilities, insurance)"},
+        "frequency": {"type": "varchar", "description": "Expense frequency (monthly, yearly, one-time)"},
+        "is_recurring": {"type": "boolean", "description": "Whether this is a recurring expense"},
+        "risk_level": {"type": "varchar", "description": "Risk level associated with the expense"},
+        "is_essential": {"type": "boolean", "description": "Whether this is an essential expense"},
+        "is_debt_payment": {"type": "boolean", "description": "Whether this is a debt payment"},
+        "created_at": {"type": "timestamp", "description": "Expense record creation timestamp"},
+        "updated_at": {"type": "timestamp", "description": "Last update timestamp"}
+      }
+    },
+    "income": {
+      "description": "Property-related income and revenue",
+      "columns": {
+        "id": {"type": "integer", "description": "Primary key, unique income identifier"},
+        "user_id": {"type": "integer", "description": "Foreign key to users table (income recipient)"},
+        "property_id": {"type": "integer", "description": "Foreign key to properties table (associated property)"},
+        "name": {"type": "varchar", "description": "Income name or description"},
+        "amount": {"type": "decimal", "description": "Income amount"},
+        "category": {"type": "varchar", "description": "Income category (e.g., rental, sale, dividend)"},
+        "frequency": {"type": "varchar", "description": "Income frequency (monthly, yearly, one-time)"},
+        "is_recurring": {"type": "boolean", "description": "Whether this is recurring income"},
+        "created_at": {"type": "timestamp", "description": "Income record creation timestamp"},
+        "updated_at": {"type": "timestamp", "description": "Last update timestamp"}
+      }
+    },
+    "tenants": {
+      "description": "Tenant information for rental properties",
+      "columns": {
+        "id": {"type": "integer", "description": "Primary key, unique tenant identifier"},
+        "user_id": {"type": "integer", "description": "Foreign key to users table (property owner)"},
+        "name": {"type": "varchar", "description": "Tenant name"},
+        "created_at": {"type": "timestamp", "description": "Tenant record creation timestamp"},
+        "updated_at": {"type": "timestamp", "description": "Last update timestamp"}
+      }
+    },
+    "user_groups": {
+      "description": "User group assignments and permissions",
+      "columns": {
+        "id": {"type": "integer", "description": "Primary key, unique group assignment identifier"},
+        "user_id": {"type": "integer", "description": "Foreign key to users table"},
+        "tenant_id": {"type": "integer", "description": "Foreign key to tenants table"},
+        "group": {"type": "varchar", "description": "Group name or role"},
+        "assigned_at": {"type": "timestamp", "description": "Group assignment timestamp"},
+        "is_active": {"type": "boolean", "description": "Whether the group assignment is active"},
+        "created_at": {"type": "timestamp", "description": "Record creation timestamp"},
+        "updated_at": {"type": "timestamp", "description": "Last update timestamp"}
+      }
+    },
+    "permissions": {
+      "description": "System permissions and access rights",
+      "columns": {
+        "id": {"type": "integer", "description": "Primary key, unique permission identifier"},
+        "name": {"type": "varchar", "description": "Permission name (unique)"},
+        "created_at": {"type": "timestamp", "description": "Permission creation timestamp"},
+        "updated_at": {"type": "timestamp", "description": "Last update timestamp"}
+      }
+    },
+    "role_permissions": {
+      "description": "Role-based permission assignments",
+      "columns": {
+        "id": {"type": "integer", "description": "Primary key, unique role permission identifier"},
+        "role": {"type": "varchar", "description": "Role name (unique)"},
+        "permission_id": {"type": "integer", "description": "Foreign key to permissions table"},
+        "created_at": {"type": "timestamp", "description": "Role permission creation timestamp"},
+        "updated_at": {"type": "timestamp", "description": "Last update timestamp"}
+      }
+    },
+    "basiq_users": {
+      "description": "Basiq financial data integration users",
+      "columns": {
+        "id": {"type": "integer", "description": "Primary key, unique basiq user identifier"},
+        "user_id": {"type": "integer", "description": "Foreign key to users table"},
+        "basiq_user_id": {"type": "varchar", "description": "Basiq platform user identifier"},
+        "created_at": {"type": "timestamp", "description": "Record creation timestamp"},
+        "updated_at": {"type": "timestamp", "description": "Last update timestamp"}
+      }
+    }
+  },
+  "relationships": {
+    "users_households": {
+      "from": "users.household_id",
+      "to": "households.id",
+      "type": "foreign_key"
+    },
+    "households_primary_user": {
+      "from": "households.primary_user_id",
+      "to": "users.id",
+      "type": "foreign_key"
+    },
+    "properties_user": {
+      "from": "properties.user_id",
+      "to": "users.id",
+      "type": "foreign_key"
+    },
+    "expenses_user": {
+      "from": "expenses.user_id",
+      "to": "users.id",
+      "type": "foreign_key"
+    },
+    "expenses_property": {
+      "from": "expenses.property_id",
+      "to": "properties.id",
+      "type": "foreign_key"
+    },
+    "income_user": {
+      "from": "income.user_id",
+      "to": "users.id",
+      "type": "foreign_key"
+    },
+    "income_property": {
+      "from": "income.property_id",
+      "to": "properties.id",
+      "type": "foreign_key"
+    },
+    "tenants_user": {
+      "from": "tenants.user_id",
+      "to": "users.id",
+      "type": "foreign_key"
+    },
+    "user_groups_user": {
+      "from": "user_groups.user_id",
+      "to": "users.id",
+      "type": "foreign_key"
+    },
+    "user_groups_tenant": {
+      "from": "user_groups.tenant_id",
+      "to": "tenants.id",
+      "type": "foreign_key"
+    },
+    "role_permissions_permission": {
+      "from": "role_permissions.permission_id",
+      "to": "permissions.id",
+      "type": "foreign_key"
+    },
+    "basiq_users_user": {
+      "from": "basiq_users.user_id",
+      "to": "users.id",
+      "type": "foreign_key"
+    }
+  }
+}
+

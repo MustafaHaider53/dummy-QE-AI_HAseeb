@@ -1,0 +1,10 @@
+# PostgreSQL Configuration
+POSTGRES_USER=sania
+POSTGRES_PASSWORD=sania
+POSTGRES_DB=qe
+POSTGRES_HOST=localhost
+POSTGRES_PORT=5433
+
+# OpenAI Configuration
+OPENAI_API_KEY=your_openai_api_key_here
+

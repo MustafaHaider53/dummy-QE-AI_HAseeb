@@ -1,0 +1,11 @@
+Generic single-database configuration with an async dbapi.
+
+Steps to run migrations
+
+Considering you're in QE-AI-Integration directory
+
+# create migration
+alembic -c app/alembic.ini revision --autogenerate -m "init"
+
+# apply migration
+alembic -c app/alembic.ini upgrade head

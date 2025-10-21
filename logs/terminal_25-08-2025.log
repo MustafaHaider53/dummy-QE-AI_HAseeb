@@ -1,0 +1,15 @@
+2025-08-25 20:23:25,923 - db.connection - INFO - PostgreSQL connection established successfully
+2025-08-25 20:23:36,901 - all_agents.text_to_sql_agent - INFO - Processing query: show me all my properties
+2025-08-25 20:23:41,608 - httpx - INFO - HTTP Request: POST https://api.openai.com/v1/responses "HTTP/1.1 200 OK"
+2025-08-25 20:23:41,670 - all_agents.text_to_sql_agent - INFO - Agent response generated successfully
+2025-08-25 20:23:42,218 - httpx - INFO - HTTP Request: POST https://api.openai.com/v1/traces/ingest "HTTP/1.1 204 No Content"
+2025-08-25 20:23:42,933 - httpx - INFO - HTTP Request: POST https://api.openai.com/v1/traces/ingest "HTTP/1.1 204 No Content"
+2025-08-25 20:24:23,760 - all_agents.text_to_sql_agent - INFO - Processing query: show me all properties in db
+2025-08-25 20:24:23,767 - openai._base_client - INFO - Retrying request to /responses in 0.418029 seconds
+2025-08-25 20:24:26,380 - httpx - INFO - HTTP Request: POST https://api.openai.com/v1/responses "HTTP/1.1 200 OK"
+2025-08-25 20:24:26,386 - tools.execute_query_tool - INFO - Executing query: SELECT name, address, purchase_price, current_value FROM properties
+2025-08-25 20:24:26,391 - tools.execute_query_tool - INFO - Query executed successfully. Returned 5 rows
+2025-08-25 20:24:29,632 - httpx - INFO - HTTP Request: POST https://api.openai.com/v1/traces/ingest "HTTP/1.1 204 No Content"
+2025-08-25 20:24:30,620 - httpx - INFO - HTTP Request: POST https://api.openai.com/v1/responses "HTTP/1.1 200 OK"
+2025-08-25 20:24:30,623 - all_agents.text_to_sql_agent - INFO - Agent response generated successfully
+2025-08-25 20:24:35,676 - httpx - INFO - HTTP Request: POST https://api.openai.com/v1/traces/ingest "HTTP/1.1 204 No Content"
